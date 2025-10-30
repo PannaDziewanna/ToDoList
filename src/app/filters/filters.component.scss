@@ -1,0 +1,35 @@
+.filters-container {
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.filter-box {
+  background-color: #ffffff;
+  border-radius: 12px;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background-color: #fff0e6;
+    transform: translateY(-2px);
+  }
+
+  label {
+    color: #5a189a;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+
+  input,
+  select {
+    border: 1px solid #e6c4ff;
+    border-radius: 8px;
+    padding: 0.5rem 0.7rem;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+    &:focus {
+      border-color: #b57edc;
+      box-shadow: 0 0 0 3px rgba(181, 126, 220, 0.2);
+      outline: none;
+    }
+  }
+}

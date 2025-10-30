@@ -1,0 +1,24 @@
+<div class="filters-container d-flex justify-content-center align-items-center gap-3 my-3 w-100 flex-wrap">
+  <div class="filter-box flex-fill text-center p-3">
+    <label class="form-label fw-semibold">Filtruj po nazwie:</label>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Szukaj po nazwie..."
+      (input)="onNameChange($event)"
+    />
+  </div>
+  <div class="filter-box flex-fill text-center p-3">
+    <label class="form-label fw-semibold">Filtruj po dacie:</label>
+    <input type="date" class="form-control" (change)="onDateChange($event)" />
+  </div>
+  <div class="filter-box flex-fill text-center p-3">
+    <label class="form-label fw-semibold">Filtruj po statusie:</label>
+    <select class="form-select" (change)="onStatusChange($event)">
+      <option value="">Wszystkie statusy</option>
+      <option value="Completed">Completed</option>
+      <option value="Pending">Pending</option>
+      <option value="Planned">Planned</option>
+    </select>
+  </div>
+</div>

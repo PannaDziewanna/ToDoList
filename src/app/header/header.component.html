@@ -1,0 +1,24 @@
+<div class="d-flex justify-content-center align-items-center my-4 me-3">
+  <div class="d-inline-block">
+    <h1 class="fw-bold mb-0 me-4 header">Lista zadań</h1>
+  </div>
+  <div class="d-inline-block">
+    <button
+      class="btn btn-header"
+      data-bs-toggle="modal"
+      data-bs-target="#taskModal"
+    >
+      + Dodaj zadanie
+    </button>
+  </div>
+</div>
+
+<div
+  class="modal fade"
+  id="taskModal"
+  tabindex="-1"
+  aria-labelledby="taskModalLabel"
+  aria-hidden="true"
+>
+  <app-new-task (taskCreated)="onTaskCreate($event)" />
+</div>

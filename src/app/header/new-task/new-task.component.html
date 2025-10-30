@@ -1,0 +1,72 @@
+<div class="modal-dialog">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h1 class="modal-title fs-5" id="taskModalLabel">Nowe zadanie</h1>
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="modal"
+        aria-label="Close"
+      ></button>
+    </div>
+    <div class="modal-body">
+      <form [formGroup]="form">
+        <div class="form-group">
+          <label for="newTaskName">Tytuł zadania*</label>
+          <input
+            type="text"
+            class="form-control"
+            id="newTaskName"
+            placeholder="..."
+            formControlName="newTaskName"
+          />
+        </div>
+        <div class="form-group">
+          <label for="newTaskDate">Termin wykonania zadania*</label>
+          <input
+            type="date"
+            class="form-control"
+            id="newTaskDate"
+            formControlName="newTaskDate"
+          />
+          @if (form.controls.newTaskDate.touched &&
+          form.controls.newTaskDate.dirty && form.controls.newTaskDate.invalid)
+          {
+          <div class="text-danger mt-1">
+            Data nie może być wcześniejsza niż dzisiaj.
+          </div>
+          }
+        </div>
+        <div class="form-group">
+          <label for="newTaskDesc">Opis zadania</label>
+          <textarea
+            rows="2"
+            class="form-control"
+            id="newTaskDesc"
+            placeholder="..."
+            formControlName="newTaskDesc"
+          ></textarea>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+        Zamknij
+      </button>
+      @if (form.valid) {
+      <button
+        type="submit"
+        class="btn btn-primary btn-custom"
+        (click)="onSubmit()"
+        data-bs-dismiss="modal"
+      >
+        Zapisz
+      </button>
+      } @else {
+      <button type="submit" class="btn btn-primary btn-custom" (click)="onSubmit()">
+        Zapisz
+      </button>
+      }
+    </div>
+  </div>
+</div>

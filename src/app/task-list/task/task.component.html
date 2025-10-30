@@ -1,0 +1,32 @@
+<div>
+  <div class="d-flex align-items-center">
+    <input
+      type="checkbox"
+      class="form-check-input me-2"
+      [checked]="task().status === 'Completed'"
+      (change)="onTaskCompleted(task())"
+    />
+    <div>
+      <b class="task-name">{{ task().name }}</b>
+    </div>
+    <div>
+      <button class="btn btn-link" (click)="toggleDescription()">
+        pokaż opis
+      </button>
+    </div>
+  </div>
+  <div class="text-muted small mt-1">
+    {{ task().date }} -
+    <span
+      class="badge"
+      [class.bg-success]="task().status === 'Completed'"
+      [class.bg-warning]="task().status === 'Pending'"
+      [class.text-dark]="task().status === 'Pending'"
+      [class.bg-secondary]="task().status === 'Planned'"
+      >{{ task().status }}</span
+    >
+    @if (descVisible) {
+    <p class="task-desc mt-2">{{ task().description }}</p>
+    }
+  </div>
+</div>
